@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Quiz & Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Floating hearts background */
+.heart-bg {
+    position: absolute;
+    bottom: -50px;
+    font-size: 30px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 95%;
+    width: 420px;
+    position: relative;
+    z-index: 2;
+}
+
+h2 {
+    color: #ff3366;
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+}
+
+p {
+    font-size: 18px;
+}
+
+/* ----- ANSWERS IN COLUMN ----- */
+.options-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #ff3366;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    width: 80%;
+}
+
+.option {
+    background: #ffb3c6;
+    color: black;
+}
+
+/* Valentine section (hidden at first) */
+#valentine {
+    display: none;
+}
+
+.heart {
+    font-size: 70px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ----- SPACE BETWEEN YES & NO BUTTONS ----- */
+.valentine-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;   /* <-- THIS GIVES SPACE */
+    margin-top: 15px;
+}
+
+#yes, #no {
+    width: 120px;
+}
+
+#no {
+    background: #ccc;
+}
+
+/* Secret message */
+#secretMessage {
+    display: none;
+    margin-top: 10px;
+    color: #ff3366;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ---------- BIG POPUP MESSAGE (USED FOR ALL IMPORTANT MESSAGES) ---------- */
+#popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+#popup-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff3366;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    max-width: 80%;
+}
+
+#closePopup {
+    margin-top: 15px;
+    background: #ff3366;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- POPUP MESSAGE (used for all big alerts) -->
+<div id="popup">
+    <div id="popup-box">
+        <span id="popup-text"></span>
+        <br>
+        <button id="closePopup" onclick="closePopup()">Okay 😅</button>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- QUESTION 1 -->
+<div id="q1">
+<h2>💘 Question 1</h2>
+<p><b>When did I propose to you?</b></p>
+
+<div class="options-column">
+<button class="option" onclick="checkQ1('oct21')">Oct 21</button>
+<button class="option" onclick="checkQ1('dec21')">Dec 21</button>
+<button class="option" onclick="checkQ1('oct1')">Oct 1</button>
+<button class="option" onclick="checkQ1('july23')">July 23</button>
+</div>
+
+<p id="msg1"></p>
+</div>
+
+<!-- QUESTION 2 -->
+<div id="q2" style="display:none;">
+<h2>💘 Question 2</h2>
+<p><b>What is the first gift I bought you?</b></p>
+
+<div class="options-column">
+<button class="option" onclick="checkQ2('chain')">Chain</button>
+<button class="option" onclick="checkQ2('watch')">Watch</button>
+<button class="option" onclick="checkQ2('slipper')">Slipper</button>
+<button class="option" onclick="checkQ2('perfume')">Perfume</button>
+</div>
+
+<p id="msg2"></p>
+</div>
+
+<!-- QUESTION 3 -->
+<div id="q3" style="display:none;">
+<h2>💘 Question 3</h2>
+<p><b>Where do you want to travel next?</b></p>
+
+<div class="options-column">
+<button class="option" onclick="checkQ3()">Paris</button>
+<button class="option" onclick="checkQ3()">Vietnam</button>
+<button class="option" onclick="checkQ3()">Dubai</button>
+<button class="option" onclick="checkQ3()">Japan</button>
+</div>
+
+<p id="msg3"></p>
+</div>
+
+<!-- FINAL VALENTINE PAGE -->
+<div id="valentine">
+    <div class="heart">❤️</div>
+    <h2 id="title">Will You Be My Valentine? 💘</h2>
+
+    <div class="valentine-buttons">
+        <button id="yes" onclick="sayYes()">Yes 💖</button>
+        <button id="no" onclick="noClicked()">No ❌</button>
+    </div>
+
+    <p id="message"></p>
+    <p id="secretMessage">💌 You just made my day… and my heart too! 💞</p>
+</div>
+
+</div>
+
+<script>
+// -------- MOVING HEARTS --------
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💗";
+    heart.className = "heart-bg";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+// -------- POPUP FUNCTIONS (for ALL big messages) --------
+function showPopup(text) {
+    document.getElementById("popup-text").innerHTML = text;
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+// -------- QUESTION LOGIC --------
+function checkQ1(ans) {
+    if (ans === "dec21") {
+        showPopup("Correct! 😙💋");
+        setTimeout(() => {
+            document.getElementById("q1").style.display = "none";
+            document.getElementById("q2").style.display = "block";
+        }, 800);
+    } else {
+        showPopup("Kill you after the test 👀👿🗡️");
+    }
+}
+
+function checkQ2(ans) {
+    if (ans === "chain") {
+        showPopup("Correct again! 😙💋");
+        setTimeout(() => {
+            document.getElementById("q2").style.display = "none";
+            document.getElementById("q3").style.display = "block";
+        }, 800);
+    } else {
+        showPopup("Kill you after the test 👀👿🗡️");
+    }
+}
+
+function checkQ3() {
+    showPopup("Ok, noted let's go 😍✈️");
+    setTimeout(() => {
+        document.getElementById("q3").style.display = "none";
+        document.getElementById("valentine").style.display = "block";
+    }, 900);
+}
+
+// -------- VALENTINE PART --------
+function sayYes() {
+    document.getElementById("title").innerHTML = 
+    "Yay! You’re My Valentine! 😘❤️💋";
+    document.querySelector(".heart").innerHTML = "👩‍❤️‍👨";
+    document.getElementById("message").innerHTML = "";
+    document.getElementById("secretMessage").style.display = "block";
+}
+
+function noClicked() {
+    document.getElementById("message").innerHTML = 
+    "Dare not to click it 😤☠️👊";
+}
+</script>
+
+</body>
+</html>
